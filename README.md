@@ -83,6 +83,16 @@ The fade is required. Asking macOS to set the backlight **instantly** (fade spee
 - It uses `CoreBrightness`, a private Apple framework that Control Center itself uses. A future macOS update could change it. If F6 stops working after an update, please open an issue.
 - Tested on a MacBook Air (M2) with macOS 15.
 
+## Support
+
+F6Light is free and always will be. If it made your evenings a little easier, you can buy me a coffee:
+
+<p>
+  <a href="https://buymeacoffee.com/macsolution_nerd"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-☕-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+</p>
+
+👉 [buymeacoffee.com/macsolution_nerd](https://buymeacoffee.com/macsolution_nerd)
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
