@@ -32,6 +32,25 @@ static void applyMapping(BOOL add) {
     CFRelease(hid);
 }
 
+static BOOL mappingPresent(void) {
+    IOHIDEventSystemClientRef hid = IOHIDEventSystemClientCreateSimpleClient(kCFAllocatorDefault);
+    if (!hid) return NO;
+    NSArray *current = CFBridgingRelease(IOHIDEventSystemClientCopyProperty(hid, CFSTR("UserKeyMapping")));
+    CFRelease(hid);
+    if (![current isKindOfClass:[NSArray class]]) return NO;
+    for (NSDictionary *entry in current) {
+        if ([entry[@"HIDKeyboardModifierMappingSrc"] longLongValue] == kRawF6Key) return YES;
+    }
+    return NO;
+}
+
+static void mapAndVerify(void) {
+    applyMapping(YES);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        if (!mappingPresent()) applyMapping(YES);
+    });
+}
+
 static void toggleLight(void) {
     float (*get)(id, SEL, unsigned long long) = (void *)objc_msgSend;
     BOOL (*set)(id, SEL, float, int, BOOL, unsigned long long) = (void *)objc_msgSend;
@@ -61,7 +80,7 @@ int main(int argc, char **argv) {
         client = [NSClassFromString(@"KeyboardBrightnessClient") new];
         if (!client) return 1;
         keyboards = ((id (*)(id, SEL))objc_msgSend)(client, @selector(copyKeyboardBacklightIDs));
-        applyMapping(YES);
+        mapAndVerify();
         [NSApplication sharedApplication];
         [NSApp setActivationPolicy:NSApplicationActivationPolicyProhibited];
         EventTypeSpec spec = {kEventClassKeyboard, kEventHotKeyPressed};
@@ -69,7 +88,7 @@ int main(int argc, char **argv) {
         EventHotKeyRef hotKey;
         EventHotKeyID hotKeyID = {'f6lt', 1};
         RegisterEventHotKey(kVK_F18, 0, hotKeyID, GetApplicationEventTarget(), 0, &hotKey);
-        [[[NSWorkspace sharedWorkspace] notificationCenter] addObserverForName:NSWorkspaceDidWakeNotification object:nil queue:nil usingBlock:^(NSNotification *note) { applyMapping(YES); }];
+        [[[NSWorkspace sharedWorkspace] notificationCenter] addObserverForName:NSWorkspaceDidWakeNotification object:nil queue:nil usingBlock:^(NSNotification *note) { mapAndVerify(); }];
         [NSApp run];
     }
     return 0;

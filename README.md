@@ -77,6 +77,10 @@ When idle it uses **0% CPU** and about 20 MB of memory. It only wakes up when yo
 
 The fade is required. Asking macOS to set the backlight **instantly** (fade speed 0) hits a bug: the light flashes on and the hardware switches off again about 18 ms later, while the system still reports it as on. With a fade, as the built-in brightness keys use, the light stays on.
 
+## Pairs well with
+
+[**F5Link**](https://github.com/MacSolutionNerd/F5Link): make F5 open your favorite website, like YouTube. Both run side by side and keep each other's key mappings.
+
 ## Good to know
 
 - **F6 no longer toggles Do Not Disturb.** You can still turn on Focus from Control Center.
